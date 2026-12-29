@@ -1,4 +1,7 @@
 """Evidence retrieval and independent editing for Kasongoless Labs."""
+import time
+from http.client import IncompleteRead
+from urllib.error import HTTPError
 import hashlib
 import json
 import re
@@ -25,13 +28,25 @@ def digits(text):
 def text(el):
     return " ".join("".join(el.itertext()).split())
 
+def download_article(endpoint):
+    for attempt,timeout in enumerate((45,75,100)):
+        try:
+            with urlopen(endpoint,timeout=timeout) as response:
+                return response.read(12_000_001)
+        except (OSError,IncompleteRead) as exc:
+            if isinstance(exc,HTTPError) and exc.code not in (408,429,500,502,503,504):
+                raise
+            if attempt==2:
+                raise OSError("article download failed") from exc
+            print("Retrying article download",type(exc).__name__)
+            time.sleep(5*(attempt+1))
+
 def read_article(p):
     """Never follow URLs in an article. Restrict retrieval to the repository's fixed provider."""
     if not re.fullmatch(r"PMC[0-9]+",p.get("pmc","")):
         raise ValueError("no candidate full text")
     endpoint="https://www.ebi.ac.uk/europepmc/webservices/rest/"+p["pmc"]+"/fullTextXML"
-    with urlopen(endpoint,timeout=35) as response:
-        raw=response.read(12_000_001)
+    raw=download_article(endpoint)
     if len(raw)>12_000_000 or b"<!ENTITY" in raw.upper():
         raise ValueError("unusable article XML")
     try:
