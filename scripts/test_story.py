@@ -112,3 +112,8 @@ with patch("editor.time.sleep"),patch("editor.urlopen",side_effect=editor.HTTPEr
     reject(lambda:read_article(p),OSError)
     assert download.call_count==1
 print("Passed bounded article download retries and permanent failure checks.")
+inflated=dict(d,brief="This significantly improved the prediction accuracy.")
+reject(lambda:editor.check_comparisons(inflated))
+reject(lambda:edit(p,inflated,article,[],assemble,lambda _:approve))
+editor.check_comparisons(dict(d,result="Recall was significantly higher than in the first school."))
+print("Passed checks for significance claims with missing comparisons.")
