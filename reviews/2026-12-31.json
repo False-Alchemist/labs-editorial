@@ -1,0 +1,106 @@
+{
+  "date": "2026-12-31",
+  "reviews": [
+    {
+      "doi": "10.1098/rsos.261078",
+      "digest": "805d669622b18255e123c4abf17934d43aac5c0afc7a6c231d160ad57c9de8f6",
+      "decision": "approve",
+      "sections": [
+        "Section 4.1, Framework",
+        "Section 5, Experiments and reference solution comparison",
+        "Table 2, Pass@1 by task and language model",
+        "Section 6.3.2, Weak spatial awareness and Figure 6",
+        "Table 5 and Section 6.3.4, Quantitative breakdown of semantic errors",
+        "Section 8, Conclusion and discussion"
+      ],
+      "changes": {
+        "headline": "Can an AI write code that runs but solves the wrong problem?",
+        "term": "Checking the maths behind a simulation",
+        "analogy": "A tailor checks a finished school shirt against the order sketch.",
+        "hook.cue": "It runs. Is it right?",
+        "hook.body": "Of 480 AI-generated programs tested in one scientific software library, 299 ran but failed the numerical check. Most of those failures came from misinterpreting the equations.",
+        "basics.cue": "The uniform order",
+        "basics.body": "Imagine a tailor making school shirts from a sketch. Every seam holds and every button closes. Then the customer points to the drawing. The pocket belongs on the wearer’s left. The tailor has stitched it on the right.",
+        "mapping.cue": "Two different checks",
+        "mapping.body": "The sketch stands for the maths the program must follow. Fastening the buttons is like running the code to see whether it stops with an error. Checking the pocket against the sketch is like comparing the program’s answer with a trusted calculation. A program can pass the first check and fail the second.",
+        "example.cue": "Which edge?",
+        "example.title": "What if the instructions go on the wrong side?",
+        "example.body": "The pocket gives us a way to read an actual error in the paper. The researchers specified how a simulation should behave along each edge of a rectangle. One generated program treated the top and right edges as repeating boundaries, as if the pattern continued on the opposite side. That choice changed the problem even though the program could run.",
+        "predict.cue": "Inspect the order",
+        "predict.title": "Which test would catch the misplaced pocket?",
+        "predict.body": "Suppose the tailor makes a whole batch from the same mistaken pattern. Every shirt buttons up, and every pocket is on the wearer’s right. Would comparing the shirts with one another catch the problem? What would you compare them with instead?",
+        "answer": "The shirts agree with one another because they share the mistake. Compare each one with the customer’s sketch. For the programs, the researchers used a separate calculation as their reference. Agreement with that reference was a stronger test than simply finishing a run.",
+        "takeaway.cue": "What a pass means",
+        "takeaway.title": "A successful run answers only the first question.",
+        "takeaway.body": "A shirt pocket is easy to inspect. A simulation can contain thousands of values, and a trusted answer may be hard to obtain. The researchers could compare answers for their chosen examples. A pass on one example leaves open how the program will handle a new problem.",
+        "brief": "Researchers tested whether language models could turn mathematical instructions into software for simulating movement and change. Across four tasks, 181 of 480 outputs passed a comparison with a reference solution. The other 299 ran but gave unacceptable results. Misreading the equations was the most common error.",
+        "why": "A partial differential equation is a rule describing how quantities change across space and sometimes over time. For instance, it can describe dye moving and spreading through water. A solver is a program that calculates an approximate answer. Checking that it runs cannot tell you whether it followed the right rule.",
+        "method": "Researchers supplied mathematical instructions, a calculation method and a test case for the XLB software library. They evaluated five language models and a separate coding model, Codex. Each produced 20 outputs for each of four tasks. The tasks involved building a solver, adding rules at the edges and making two different extensions to existing solvers. Researchers compared the numerical answers with reference solutions from COMSOL.",
+        "result": "Of 480 outputs, 181 passed. The authors manually classified the 299 failures. They attributed 238 (79.6%) to misreading equations, 18 (6.0%) to spatial mistakes and 43 (14.4%) to programs that ran without doing a meaningful calculation. All 18 spatial mistakes occurred when adding rules at the edges. For o1, the single-attempt success estimate was 85% for the new solver and 30% for the edge rules.",
+        "limit": "The researchers tested specific model versions in one software library. Each model had only 20 attempts per task, so the percentages are estimates. For o1, the reported standard errors were 8.0 percentage points for the new solver and 10.2 for the edge rules. These indicate uncertainty in the estimated success rates. The comparison also requires a trusted answer, which may be unavailable for a new scientific problem.",
+        "demo": "Six models × four tasks × 20 attempts = 480 outputs. 480 − 181 passes = 299 failures. 238 ÷ 299 × 100 = 79.6% after rounding.",
+        "explain": "The denominator tells you which group the percentage describes. The researchers asked what went wrong among failed programs, so they divided by 299. Dividing by 480 instead would answer a different question about the share of all programs that misread the maths.",
+        "apply": "Imagine checking a program that draws a shirt pattern. First check that it produces a drawing. Then compare the pocket position with the original order. Finally, reverse the requested side and try again. Explain which test would reveal a program that always draws the pocket on the right.",
+        "question": "Which group did the researchers use to calculate the 79.6% figure?",
+        "right": "The 299 outputs that ran but failed the numerical comparison.",
+        "wrong": "All 480 outputs, including those that passed the numerical comparison.",
+        "reason": "The team classified 238 of the 299 failures as misread equations. Dividing by all attempts would include successful programs and change the meaning of the percentage."
+      }
+    },
+    {
+      "doi": "10.1371/journal.pone.0364246",
+      "digest": "415660ac0f15fad35dfc6ae7026134a10c532c94025bf686d3f86ad573ad2f84",
+      "decision": "approve",
+      "sections": [
+        "Section 2.3 and Table 2, climate scenarios and simulation design",
+        "Section 2.7, indirect validation of simulated soil water availability",
+        "Section 3.4 and Table 3, precipitation and temperature",
+        "Section 3.7, soil water availability",
+        "Section 4.1, limitations and future research",
+        "Section 5, conclusion"
+      ],
+      "changes": {
+        "headline": "Can more rain and snow leave less water in the soil?",
+        "analogy": "Checking a school water tank after a wetter week",
+        "hook.cue": "More in, less stored",
+        "hook.body": "In Canada’s Upper Humber River watershed, a model projected more rain and snow combined each year on average, yet less water stored in the soil under all three climate scenarios.",
+        "basics.cue": "The school tank",
+        "basics.body": "Imagine a school that collects rainwater from its roof. The caretaker records how much water enters the tank each week. One Friday the tank holds less than last Friday, even though more rainwater came in. What else should she measure?",
+        "mapping.cue": "Follow the water",
+        "mapping.body": "The tank stands for the soil. Water from the roof represents incoming rain and melting snow. The tap represents water leaving through drainage, evaporation and plants. The level depends on both flows. The study projected more water flowing through streams and more potential for water to evaporate, but could not separate their contributions to the soil change.",
+        "example.cue": "Two Fridays",
+        "example.title": "Check the caretaker’s notebook.",
+        "example.body": "In this fictional example, the tank starts with 100 litres. During the first week, 30 litres enter and 30 leave. That leaves 100 litres on Friday. During the next week, 40 litres enter and 55 leave. The caretaker has collected more water, yet the tank now holds only 85 litres.",
+        "predict.cue": "Another wet week",
+        "predict.title": "Can the tank recover?",
+        "predict.body": "The third week starts with 85 litres in the tank. Another 40 litres enter, exactly as in the second week, but this time only 25 litres leave. How much will the caretaker find on Friday? What changed between the two weeks?",
+        "answer": "She finds 100 litres. Start with 85, add 40 and subtract 25. The amount entering stayed the same, but less left. That was enough to reverse the previous week’s fall. Rainfall alone would have missed the change.",
+        "takeaway.cue": "A trend can wobble",
+        "takeaway.title": "A falling average still allows wet years.",
+        "takeaway.body": "The caretaker can read a meter on the tap. In a watershed, water leaves through several routes that are harder to separate. The researchers modelled an overall decline alongside wet and dry spells. The results cannot tell a farmer how much water a particular field will need next season.",
+        "brief": "Researchers modelled the Upper Humber River watershed in western Newfoundland. Comparing 2025–2100 with 1980–2010, they projected lower average soil water under all three scenarios despite increased precipitation. The largest decline in the average across that full future period was 7.73%. The authors did not quantify each possible cause separately.",
+        "why": "A watershed is land that drains towards a common outlet. To understand what plants can draw from its soil, we need to know how much water stays there. Annual precipitation measures what arrives as rain and snow. It cannot tell us how much remains after water moves on.",
+        "method": "For each climate scenario the researchers averaged daily precipitation and temperatures from 12 climate models, adjusted those inputs for local conditions and ran the Soil and Water Assessment Tool once. It tracked water above the level at which plants wilt, measured in millimetres at month end. Each scenario used its own 1980–2010 baseline because inputs for 2006–2010 varied slightly. The future period was 2025–2100.",
+        "result": "Average soil water was projected to fall by 5.45% under RCP 2.6, 6.66% under RCP 4.5 and 7.73% under RCP 8.5. These labels identify different climate scenarios. Under RCP 8.5 the trend was −0.31 mm per year, with a 95% confidence interval from −0.45 to −0.17. The corrected p-value was 0.005 after accounting for similarities between successive years. Year-to-year variation was greatest under RCP 2.6, with a standard deviation of 18.6 mm.",
+        "limit": "The area lacked long-term soil moisture measurements on the ground. The comparison with another soil moisture dataset showed almost no correlation once seasonal patterns were removed. Averaging the climate inputs smoothed extreme events and hid how widely separate soil water projections might differ.",
+        "demo": "Tank at week’s end = starting amount + water in − water out. Week two gives 100 + 40 − 55 = 85 litres. For the study’s trend line, ten years × (−0.31 mm per year) = −3.1 mm.",
+        "explain": "The tank calculation uses invented amounts. The second calculation illustrates the slope reported for RCP 8.5. The minus sign already means a decline, so subtracting the negative slope again would reverse it. The ten-year illustration describes the direction of a fitted line. Individual years can move above or below it.",
+        "apply": "Read a claim that a wetter year will leave more water for crops. Draw the caretaker’s columns for water arriving, water leaving and water remaining. Mark which columns the claim actually measures. Before applying a Canadian projection to a Kenyan farm, ask for local soil, weather and crop data.",
+        "question": "Why could the model project more precipitation and less stored soil water at the same time?",
+        "right": "Water can leave the soil faster than incoming water replenishes it.",
+        "wrong": "More precipitation always increases the amount stored, so the two projections contradict each other.",
+        "reason": "The incoming amount is only one part of the balance. The projected changes can coexist, but the study did not determine exactly how much each route contributed to the decline."
+      }
+    },
+    {
+      "doi": "10.1097/md.0000000000052007",
+      "digest": "28a21ec598a31d2eff48070bb819e8432c336135debd8c7a811c9cd2179bc176",
+      "decision": "hold",
+      "sections": [
+        "Abstract, comparison of mean scores and confidence interval for 120 students",
+        "Abstract, score tiers and academic-stage comparisons after false-discovery-rate control"
+      ],
+      "changes": {}
+    }
+  ]
+}
