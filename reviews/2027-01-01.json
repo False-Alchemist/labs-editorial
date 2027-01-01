@@ -1,0 +1,100 @@
+{
+  "date": "2027-01-01",
+  "reviews": [
+    {
+      "doi": "10.1093/jamiaopen/ooag149",
+      "digest": "b105f7e05800aa9ab026140a88352a35a5b9509562acf16cacb5f63b3842d746",
+      "decision": "approve",
+      "sections": [
+        "Figure 4, construction of the probability vector for a multiple-choice question",
+        "Evaluation details, Medicine datasets and Evaluation metrics, equation 11",
+        "Table 1, MedNLI classification and medical multiple-choice accuracy",
+        "Figure 5 and Table 4, abstention performance on MedQA and MedMCQA",
+        "Discussion, repeated computation and separate modelling of each option"
+      ],
+      "changes": {
+        "analogy": "A caretaker moves four keys along a row of hooks to see whether a helper recognises the key or just remembers the hook.",
+        "why": "A learner revising with an AI tutor might see a different answer after a quiz app shuffles the choices. If the words stayed the same, what made the tutor change its mind? The researchers tested whether that wobble could warn them when to leave a question unanswered.",
+        "method": "Researchers tested three AI systems that generate text, Llama-2, Llama-3 and GLM-4, on 3 medical and 10 general datasets. MedNLI asks whether a medical statement follows from another, contradicts it or is impossible to judge. On the MedQA and MedMCQA exams, the team rotated four choices and tracked the probability each system gave each answer.",
+        "result": "On MedNLI, Llama-3 scored 0.717 with the new method versus 0.648 with majority voting. On MedQA, Llama-2 scored 0.321 versus 0.382 with simple averaging. When skipping was allowed, using shifts in scores beat both rules based on confidence alone for accuracy among answers kept on both medical exams.",
+        "limit": "The size of the advantage varied. For GLM-4 on MedNLI, the difference between 0.812 and 0.807 was statistically uncertain (P = 0.057). Each new order costs another model run. The method models each option separately, and exam results cannot establish safety in patient care.",
+        "demo": "MedNLI, Llama-3\nNew method 0.717 × 100 = 71.7%\nMajority vote 0.648 × 100 = 64.8%\nDifference 71.7 − 64.8 = 6.9 percentage points",
+        "explain": "A Gaussian mixture model is a statistical way to spot overlapping groups of patterns. Here it estimates how closely the scores for an option resemble steady or shifting support across positions. The calculation above compares accuracy on medical statements. The separate test of skipping questions counts only answers kept when calculating accuracy.",
+        "hook.cue": "Same words, new order",
+        "hook.body": "Changing the order of answer choices sometimes changed how three AI models scored them. On medical exam questions, those shifts helped researchers decide when to withhold an answer.",
+        "basics.cue": "Four hooks",
+        "basics.body": "Picture a school caretaker asking a helper to pick the library key from four coloured keys on hooks. Before the helper tries it, the caretaker moves every key along one hook and asks again. The library lock stays the same.",
+        "mapping.cue": "Follow the colour",
+        "mapping.body": "The lock is the question, the keys are possible answers and the hooks are their positions. The helper is the AI. Researchers moved each answer through every position and tracked its score, meaning how much weight the AI gave it. If support follows the hook, the position may be influencing the choice.",
+        "example.cue": "A second look",
+        "example.body": "Imagine the keys hang in this order from left to right — red, blue, green, yellow. The helper points to red. The caretaker moves yellow to the front and shifts the others along. Now the helper points to yellow. The colour has changed, but the helper has picked the first hook twice.",
+        "predict.cue": "One more turn",
+        "predict.body": "The caretaker moves the keys again, so they now hang green, yellow, red, blue. If the helper points to green, what pattern would you flag before sending someone to open the library?",
+        "answer": "The helper has picked the first hook three times, choosing three different keys. That is a reason to pause. In the study, researchers used the scores for every option to judge how much the answers shifted.",
+        "takeaway.cue": "Try the lock",
+        "takeaway.body": "Even a helper who always picks red could be wrong. Trying the lock settles that. Researchers checked answers against a marking guide. When they used shifts to skip questions, a larger share of the remaining answers was right than when they relied on the AI’s confidence alone.",
+        "brief": "Follow each answer as it moves. A large shift in its score can flag a question worth checking. The researchers tested two different goals — choosing the right answer and knowing when to hold back. The clearest benefit on medical exam questions came from knowing when to hold back.",
+        "apply": "When testing a revision app, rotate the choices on a practice question. Record the words it selects each time and compare them with the marking guide. Report how many questions it skipped alongside accuracy on those it answered.",
+        "question": "The helper picks the red key in every position. What have you learned?",
+        "right": "The choice stayed steady. We still need to check the lock.",
+        "wrong": "The red key must open the library because it won every time.",
+        "reason": "Changing the order tests whether position sways the choice. Checking the lock tests whether the choice works. An AI can stick with the same wrong answer in every position."
+      }
+    },
+    {
+      "doi": "10.1097/md.0000000000051555",
+      "digest": "a13fa5199c675a1895be64b8f00912563f1c904234d46a991af98231ee2def77",
+      "decision": "hold",
+      "sections": [
+        "Abstract, group allocation and definition of seizure control within 24 hours",
+        "Abstract, seizure control rates and time to control",
+        "Abstract, drowsiness and limitations of nonrandom treatment selection"
+      ],
+      "changes": {}
+    },
+    {
+      "doi": "10.1186/s13021-026-00460-2",
+      "digest": "36dafc2750cd6376eafc2b8415121354261c0a4fda6c3114cd793a4fd1fe1641",
+      "decision": "approve",
+      "sections": [
+        "Abstract and Research conclusion, study period",
+        "Research design, Sample selection and data sources, Industry screening criteria",
+        "Table 1, definitions of CE, AIC and AIY",
+        "Tables 2 and 3, observation counts and adjusted estimates in columns 2 and 4 of Table 3",
+        "Table 5, columns 3 and 4, Considering lagged effects",
+        "Discuss, scope and limits of causal inference"
+      ],
+      "changes": {
+        "headline": "Did Chinese companies with more signs of AI activity have lower carbon intensity?",
+        "term": "Carbon intensity",
+        "analogy": "A mandazi seller checks both the gas used per batch and the total gas used all morning.",
+        "why": "A business can get more efficient while growing so quickly that its total emissions rise. When a company says artificial intelligence helped it go green, the first question is what the company actually measured.",
+        "method": "Researchers studied Chinese companies listed on the A-share market, excluding financial firms. They counted AI patent applications as a sign of invention and tracked AI terms in annual reports as a clue to use. They compared each measure with carbon intensity calculated from company disclosures, accounting for factors including company size and year.",
+        "result": "Table 3 reports 15,306 observations. The adjusted estimates were −0.0200 for AI invention and −0.0199 for the measure of AI use. Both links were statistically significant at the 1% level. The minus signs mean higher AI measures went with lower carbon intensity. Neither number gives a percentage saving.",
+        "limit": "The abstract and conclusion say 2011 to 2023. The sample section says 2011 to 2024 and reports 24,335 observations, while Tables 2 and 3 show 15,306. The discrepancy is unresolved. Mentions can reflect publicity, and other changes at a firm could explain the link.",
+        "demo": "Fictional kitchen, equal batches\nMonday, 2 kg of gas ÷ 4 batches = 0.5 kg per batch\nTuesday, 3 kg ÷ 8 batches = 0.375 kg per batch\nTotal gas rose by 1 kg.",
+        "explain": "Divide the gas used by the number of equal batches. A smaller result means each batch took less gas on average. The paper studies a comparable idea for carbon emissions. It does not specify the exact scaling calculation in Table 1, so the kitchen figures only illustrate the distinction.",
+        "hook.cue": "What went down?",
+        "hook.body": "Among the Chinese companies studied, more artificial intelligence patent applications and more mentions of AI in annual reports each went with lower carbon intensity. Total emissions could still rise.",
+        "basics.cue": "At the mandazi stall",
+        "basics.body": "Imagine a mandazi seller who mentions a smart cooker in her notebook. She also records the gas used each morning and how many equal batches she fries. She could use less gas per batch yet empty the cylinder faster on a busy day.",
+        "mapping.cue": "Count the batches",
+        "mapping.body": "The seller’s note is like a company mentioning AI in its report. The gas stands for emissions and the batches for work done. Gas per batch illustrates intensity, the amount used for a given amount of work. The study linked more mentions to lower intensity, leaving open what happened to the total.",
+        "example.cue": "Two mornings",
+        "example.title": "Worked example",
+        "example.body": "Take two made-up mornings at the stall. On Monday she uses 2 kilograms of gas for 4 batches. Divide 2 by 4 and you get 0.5 kilograms per batch. On Tuesday she uses 3 kilograms for 8 batches of the same size. That works out to 0.375 kilograms per batch.",
+        "predict.cue": "Check the cylinder",
+        "predict.body": "Suppose Tuesday was the morning the seller mentioned the smart cooker in her notebook. Looking at those two mornings, can she say she used less gas overall or that the cooker caused the improvement per batch?",
+        "answer": "Neither. She used 3 kilograms instead of 2, a whole kilogram more. She did use less per batch, but the note alone cannot tell us what changed. She might also have fried more batches while the oil was already hot.",
+        "takeaway.cue": "Read the notebook",
+        "takeaway.body": "A note about a smart cooker tells us little about how it was used. The same goes for a company mentioning AI in a report. The researchers also checked patent applications and found a similar link with lower carbon intensity. Proving that AI cut total emissions would take more evidence.",
+        "brief": "Ask what the figure is measured against. At the stall, it is gas per batch. In the study, the researchers compared a measure of emissions intensity with signs of AI activity. They found a link, but counting patents and words in reports cannot tell us what a particular machine saved.",
+        "apply": "If a tea factory credits AI for lower emissions per kilogram of tea, ask for its total emissions and kilograms produced over comparable periods. Check when the system actually ran and whether other equipment changed too.",
+        "question": "What can the mandazi seller say about Tuesday compared with Monday?",
+        "right": "Each batch used less gas on average, while total gas use rose.",
+        "wrong": "The lower gas use per batch proves the cooker cut total gas use.",
+        "reason": "Tuesday’s eight batches used 3 kilograms altogether. Monday’s four used 2. The average fell because the number of batches doubled while gas use rose by only half. The notebook cannot establish what caused the change."
+      }
+    }
+  ]
+}
