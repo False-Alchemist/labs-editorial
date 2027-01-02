@@ -1,0 +1,58 @@
+{
+  "date": "2027-01-02",
+  "reviews": [
+    {
+      "doi": "10.1097/md.0000000000051879",
+      "digest": "01d9817fca082d4e619e9706fb2453c8f921f1d20f97f97e4913d87247b23a00",
+      "decision": "hold",
+      "sections": [
+        "Abstract, Patient concerns and Diagnoses",
+        "Abstract, Interventions",
+        "Abstract, Outcomes and lessons, discharge and kidney function during follow-up"
+      ],
+      "changes": {}
+    },
+    {
+      "doi": "10.3390/e28070717",
+      "digest": "5df78a42e13dc80e40b9d55cffd513a28a91622030369bf626c67df6a5182df7",
+      "decision": "approve",
+      "sections": [
+        "Section 2.1, Binary Bosonic Solver",
+        "Section 2.2.2, Binary Portfolio Optimization, equation 5",
+        "Sections 2.3.1 to 2.3.3, portfolio instances, simulator and physical device",
+        "Section 3.1, Simulation Results, Tables 1 and 3",
+        "Section 3.2, Physical Hardware Results, Table 4",
+        "Sections 4 and 5, Discussion and Conclusions"
+      ],
+      "changes": {
+        "headline": "How often did a light-based quantum computer find the best mix of shares?",
+        "analogy": "A kiosk owner has space for two drinks. She wants the highest average profit she can get without big swings between hot and cold days.",
+        "why": "Choosing shares one at a time misses something important. Their prices can fall together. The researchers asked whether a machine could search for a group that keeps those swings within a limit, then checked how often it found the best group possible.",
+        "method": "The team used five years of share prices from the S&P 500 to estimate average daily returns and how shares moved together. They built 500 simulation problems with 5 to 25 shares. On the ORCA PT-1 device, they tested 10 risk limits for each of four sets of 6, 12, 18 and 24 shares. Checking every combination established the best allowed result.",
+        "result": "Both physical setups found a valid mix every time. With 24 shares, one light loop found the best mix in 0% of tests and two loops in 10%. In simulations with 20 shares and two loops, the solver beat a conventional search called simulated annealing under a tighter scoring budget (14% versus 0% exact hits in Table 3) but trailed in Table 1 (28% versus 57%).",
+        "limit": "Each hardware size used one set of shares with different risk limits. With so few tests, random variation matters. Hardware noise prevented a direct comparison with simulated annealing. The simulations changed loop lengths and the way settings were adjusted along with the number of scores allowed. These tests establish neither faster computation nor future profits.",
+        "demo": "Physical device with two light loops, Table 4\n6 shares, 10 best mixes in 10 tests = 100%\n12 shares, 9 in 10 = 90%\n18 shares, 2 in 10 = 20%\n24 shares, 1 in 10 = 10%",
+        "explain": "The Binary Bosonic Solver combines two machines. Loops delay particles of light so their paths can interfere, changing which patterns appear. Each pattern gives a series of yes or no choices. An ordinary computer scores the mix and adjusts the settings for another round. Each percentage counts how often the search matched the best allowed score.",
+        "hook.cue": "Best or good enough?",
+        "hook.body": "With two loops guiding the light, the quantum computer and its conventional partner found the best allowed mix in all ten tests with six shares, but only once in ten tests with 24 shares.",
+        "basics.cue": "Two spaces at a kiosk",
+        "basics.body": "Imagine Wanjiku has room for two drinks at her kiosk. She can stock tea, juice or lemonade. She wants the pair with the highest average profit, provided that profit stays fairly steady between hot days and cold ones.",
+        "mapping.cue": "Check the pair",
+        "mapping.body": "Each drink stands for a share. The pair is a portfolio, the group of shares you hold. Swings in combined profit represent risk. The computer proposes groups, checks their size and risk, then looks for the highest expected gain within those limits. A group can pass both checks while another earns more on paper.",
+        "example.cue": "The first two drinks",
+        "example.body": "Use fictional daily profits in Kenyan shillings. On a hot day, tea earns 100 and juice earns 300. On a cold day, tea earns 300 and juice earns 100. The pair earns 400 either way. Wanjiku allows a gap of at most 100 shillings between days, so this pair qualifies.",
+        "predict.cue": "Try the third drink",
+        "predict.body": "If lemonade earns 350 shillings on the hot day and 150 on the cold day, and both days count equally, which of the three possible pairs earns the highest average profit while keeping the gap between days at or below 100 shillings?",
+        "answer": "Tea and lemonade earn 100 plus 350 on the hot day and 300 plus 150 on the cold day. That is 450 each day, beating tea and juice by 50. Juice and lemonade earn 650 and 250. Their gap of 400 breaks the rule.",
+        "takeaway.cue": "Check every option",
+        "takeaway.body": "Wanjiku can prove her choice is best by checking all three pairs. The researchers also checked every combination to mark the computer’s work. They measured risk using variation across historical returns, a richer measure than our two-day gap. Finding a mix that passes the rules is easier than finding the very best one.",
+        "brief": "A portfolio is a collection of investments. Here the search had to pick a fixed number of shares and keep risk within a limit. The physical machine always found a mix that qualified. As the list grew, it more often missed the best possible mix under the study’s rules.",
+        "apply": "When someone says a computer solved a selection problem, ask what counted as success. Try Wanjiku’s three pairs first. Record which qualify, then check whether the search picked the highest-scoring one. Ask whether the published test ran on a device or a simulator.",
+        "question": "A search stops as soon as it finds tea and juice. What has it achieved?",
+        "right": "It found a pair that meets the rules, but missed a better pair.",
+        "wrong": "It found the best pair because there was no difference between days.",
+        "reason": "Tea and juice earn 400 shillings on each day. Tea and lemonade earn 450 on each day. Both meet the same limit, so the higher average profit decides the winner."
+      }
+    }
+  ]
+}
